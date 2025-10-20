@@ -1,0 +1,759 @@
+{% if global.components.footer.show_shop_name or global.components.footer.show_logo or global.components.footer.show_socials or global.components.footer.links.length > 0 %}
+
+<footer class="footer component footer-discord-theme" data-component-id="footer">
+  
+  <!-- Background Effects -->
+  <div class="footer-bg-effects">
+    <div class="footer-bg-overlay"></div>
+    <div class="footer-gradient-line"></div>
+  </div>
+
+  <div class="footer-content">
+    <!-- Mobile Layout -->
+    <div class="footer-mobile">
+      <div class="footer-mobile-content">
+        <!-- Logo and Description -->
+        <div class="footer-mobile-brand">
+          {% if global.components.navbar.show_logo and shop.image_url %}
+          <a href="/" class="footer-logo-link">
+            <div class="footer-logo-container">
+              <img src="{{ shop.image_url }}" alt="{{ shop.name }}" class="footer-logo-img" />
+              {% if global.components.footer.show_shop_name %}
+              <span class="footer-brand-name">{{ shop.name }}</span>
+              {% endif %}
+            </div>
+          </a>
+          {% endif %}
+          
+          <p class="footer-description">
+            Premium Discord boosting services with instant delivery and 24/7 dedicated support.
+          </p>
+
+          <!-- Mobile Action Buttons -->
+          <div class="footer-mobile-buttons">
+            <!-- Join Discord Button -->
+            <a href="{{ shop.discord_url }}">
+              <button class="footer-enhanced-discord-btn">
+                <div class="footer-btn-overlay-effect"></div>
+                <span class="footer-btn-content-wrapper">
+                  <svg viewBox="0 -28.5 256 256" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" class="footer-discord-icon">
+                    <path d="M216.856 16.597A208.502 208.502 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046-19.692-2.961-39.203-2.961-58.533 0-1.832-4.4-4.55-9.933-6.846-14.046a207.809 207.809 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161.094 161.094 0 0 0 79.735 175.3a136.413 136.413 0 0 1-21.846-10.632 108.636 108.636 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a131.66 131.66 0 0 0 5.355 4.237 136.07 136.07 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848 21.142-6.58 42.646-16.637 64.815-33.213 5.316-56.288-9.08-105.09-38.056-148.36ZM85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2c12.867 0 23.236 11.804 23.015 26.2.02 14.375-10.148 26.18-23.015 26.18Zm85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2 0 14.375-10.148 26.18-23.015 26.18Z" fill="#ffffff"></path>
+                  </svg>
+                  Join Discord
+                </span>
+              </button>
+            </a>
+            
+            <a href="/#products" class="footer-services-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-cart-icon">
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+              </svg>
+              View Services
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Links -->
+        {% if global.components.footer.links.length > 0 %}
+        <div class="footer-mobile-nav">
+          <div class="footer-mobile-links">
+            {% for link in global.components.footer.links %}
+            <a href="{{ link.link | shopUrl }}" target="{{ 'blank' if link.new_tab }}" class="footer-nav-link">
+              <span class="footer-nav-text">{{ link.text if link.text else 'New Link' }}</span>
+              <span class="footer-nav-underline"></span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Mobile Copyright -->
+        <div class="footer-mobile-copyright">
+          <p class="footer-copyright-text">© 2025 {{ shop.name }}. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Layout -->
+    <div class="footer-desktop">
+      <div class="footer-desktop-content">
+        <!-- Brand Section -->
+        <div class="footer-brand-section">
+          {% if global.components.navbar.show_logo and shop.image_url %}
+          <a href="/" class="footer-logo-link">
+            <div class="footer-logo-container">
+              <img src="{{ shop.image_url }}" alt="{{ shop.name }}" class="footer-logo-img" />
+              {% if global.components.footer.show_shop_name %}
+              <span class="footer-brand-name">{{ shop.name }}</span>
+              {% endif %}
+            </div>
+          </a>
+          {% endif %}
+          
+          <p class="footer-description">
+            Premium Discord boosting services with instant delivery and 24/7 dedicated support. Experience the difference with {{ shop.name }}.
+          </p>
+          
+          <p class="footer-disclaimer">
+            {{ shop.name }} is not affiliated with Discord by any means.
+          </p>
+
+          <!-- Desktop Action Buttons -->
+          <div class="footer-desktop-buttons">
+            <!-- Join Discord Button -->
+            <a href="{{ shop.discord_url if shop.discord_url else 'https://discord.gg/example' }}">
+              <button class="footer-enhanced-discord-btn">
+                <div class="footer-btn-overlay-effect"></div>
+                <span class="footer-btn-content-wrapper">
+                  <svg viewBox="0 -28.5 256 256" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" class="footer-discord-icon">
+                    <path d="M216.856 16.597A208.502 208.502 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046-19.692-2.961-39.203-2.961-58.533 0-1.832-4.4-4.55-9.933-6.846-14.046a207.809 207.809 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161.094 161.094 0 0 0 79.735 175.3a136.413 136.413 0 0 1-21.846-10.632 108.636 108.636 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a131.66 131.66 0 0 0 5.355 4.237 136.07 136.07 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848 21.142-6.58 42.646-16.637 64.815-33.213 5.316-56.288-9.08-105.09-38.056-148.36ZM85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2c12.867 0 23.236 11.804 23.015 26.2.02 14.375-10.148 26.18-23.015 26.18Zm85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2 0 14.375-10.148 26.18-23.015 26.18Z" fill="#ffffff"></path>
+                  </svg>
+                  Join Discord
+                </span>
+              </button>
+            </a>
+            
+            <a href="/#products" class="footer-services-btn">
+              <span class="footer-btn-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-cart-icon">
+                  <circle cx="8" cy="21" r="1"></circle>
+                  <circle cx="19" cy="21" r="1"></circle>
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                </svg>
+                View Services
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links Grid -->
+        <div class="footer-links-grid">
+          <!-- Navigation Links -->
+          {% if global.components.footer.links.length > 0 %}
+          <div class="footer-links-column">
+            <h3 class="footer-column-title">
+              Navigation
+              <div class="footer-title-line"></div>
+            </h3>
+            <div class="footer-links-list">
+              {% for link in global.components.footer.links %}
+              <a href="{{ link.link | shopUrl }}" target="{{ 'blank' if link.new_tab }}" class="footer-nav-link">
+                <span class="footer-nav-text">{{ link.text if link.text else 'New Link' }}</span>
+                <span class="footer-nav-underline"></span>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Support Section - Dynamic Social Links -->
+          {% if global.components.footer.show_socials and (shop.discord_url or shop.telegram_url or shop.instagram_url or shop.tiktok_url) %}
+          <div class="footer-links-column">
+            <h3 class="footer-column-title">
+              Support
+              <div class="footer-title-line"></div>
+            </h3>
+            <!-- Dynamic Support Links -->
+            <div class="footer-support-links">
+              {% if shop.discord_url %}
+              <a href="{{ shop.discord_url }}">
+                <div class="footer-support-link">
+                  <span class="footer-support-text">
+                    <svg viewBox="0 -28.5 256 256" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" class="footer-support-icon">
+                      <path d="M216.856 16.597A208.502 208.502 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046-19.692-2.961-39.203-2.961-58.533 0-1.832-4.4-4.55-9.933-6.846-14.046a207.809 207.809 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161.094 161.094 0 0 0 79.735 175.3a136.413 136.413 0 0 1-21.846-10.632 108.636 108.636 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a131.66 131.66 0 0 0 5.355 4.237 136.07 136.07 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848 21.142-6.58 42.646-16.637 64.815-33.213 5.316-56.288-9.08-105.09-38.056-148.36ZM85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2c12.867 0 23.236 11.804 23.015 26.2.02 14.375-10.148 26.18-23.015 26.18Zm85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2 0 14.375-10.148 26.18-23.015 26.18Z" fill="#ffffff"></path>
+                    </svg>
+                    Discord
+                    <span class="footer-support-underline"></span>
+                  </span>
+                </div>
+              </a>
+              {% endif %}
+              
+              {% if shop.telegram_url %}
+              <a href="{{ shop.telegram_url }}">
+                <div class="footer-support-link">
+                  <span class="footer-support-text">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="footer-support-icon">
+                      <g fill="none" fill-rule="evenodd">
+                        <path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"></path>
+                        <path d="M19.777 4.43a1.5 1.5 0 0 1 2.062 1.626l-2.268 13.757c-.22 1.327-1.676 2.088-2.893 1.427-1.018-.553-2.53-1.405-3.89-2.294-.68-.445-2.763-1.87-2.507-2.884.22-.867 3.72-4.125 5.72-6.062.785-.761.427-1.2-.5-.5-2.303 1.738-5.998 4.381-7.22 5.125-1.078.656-1.64.768-2.312.656-1.226-.204-2.363-.52-3.291-.905-1.254-.52-1.193-2.244-.001-2.746l17.1-7.2Z" fill="#ffffff"></path>
+                      </g>
+                    </svg>
+                    Telegram
+                    <span class="footer-support-underline"></span>
+                  </span>
+                </div>
+              </a>
+              {% endif %}
+
+              {% if shop.instagram_url %}
+              <a href="{{ shop.instagram_url }}">
+                <div class="footer-support-link">
+                  <span class="footer-support-text">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="footer-support-icon">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="#ffffff"/>
+                    </svg>
+                    Instagram
+                    <span class="footer-support-underline"></span>
+                  </span>
+                </div>
+              </a>
+              {% endif %}
+
+              {% if shop.tiktok_url %}
+              <a href="{{ shop.tiktok_url }}">
+                <div class="footer-support-link">
+                  <span class="footer-support-text">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="footer-support-icon">
+                      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#ffffff"/>
+                    </svg>
+                    TikTok
+                    <span class="footer-support-underline"></span>
+                  </span>
+                </div>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Contact Section - Dynamic -->
+          <div class="footer-links-column">
+            <h3 class="footer-column-title">
+              Contact
+              <div class="footer-title-line"></div>
+            </h3>
+            <!-- Dynamic Contact Link -->
+            <div class="footer-contact-links">
+              <a href="{{ shop.discord_url if shop.discord_url else 'https://discord.gg/example' }}">
+                <div class="footer-contact-link">
+                  <span class="footer-contact-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-contact-icon">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                    </svg>
+                    24/7 Support
+                    <span class="footer-contact-underline"></span>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright-text">© 2025 {{ shop.name }}. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Footer Discord Theme Styles */
+    .footer-discord-theme {
+      position: relative;
+      margin-top: 4rem;
+      background: rgba(255, 141, 202, 0.05) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: visible;
+      color: white;
+    }
+
+    /* Background Effects */
+    .footer-discord-theme .footer-bg-effects {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .footer-discord-theme .footer-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 141, 202, 0.1), rgba(255, 89, 162, 0.05));
+    }
+
+    .footer-discord-theme .footer-gradient-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #FF8DCA, transparent);
+      animation: footerGradientMove 3s ease-in-out infinite;
+    }
+
+    .footer-discord-theme .footer-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(rgba(255, 141, 202, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 141, 202, 0.05) 1px, transparent 1px);
+      background-size: 4rem 4rem;
+      mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black, transparent);
+    }
+
+    /* Content Container */
+    .footer-discord-theme .footer-content {
+      position: relative;
+      z-index: 10;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    /* Mobile Layout */
+    .footer-discord-theme .footer-mobile {
+      display: block;
+    }
+
+    .footer-discord-theme .footer-mobile-content {
+      text-align: center;
+    }
+
+    .footer-discord-theme .footer-mobile-brand {
+      margin-bottom: 2rem;
+    }
+
+    /* Desktop Layout */
+    .footer-discord-theme .footer-desktop {
+      display: none;
+    }
+
+    /* Logo and Brand */
+    .footer-discord-theme .footer-logo-link {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .footer-discord-theme .footer-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .footer-discord-theme .footer-logo-container:hover {
+      transform: scale(1.02);
+    }
+
+    .footer-discord-theme .footer-logo-img {
+      width: 35px;
+      height: 35px;
+      border-radius: 0.75rem;
+      filter: brightness(1.1);
+    }
+
+    .footer-discord-theme .footer-brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.025em;
+    }
+
+    .footer-discord-theme .footer-description {
+      margin-top: 1rem;
+      max-width: 24rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(209, 213, 219, 0.9);
+      line-height: 1.6;
+    }
+
+    .footer-discord-theme .footer-disclaimer {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: linear-gradient(to right, rgba(209, 213, 219, 0.7), rgba(156, 163, 175, 0.8), rgba(209, 213, 219, 0.7));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* Action Buttons */
+    .footer-discord-theme .footer-mobile-buttons,
+    .footer-discord-theme .footer-desktop-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .footer-discord-theme .footer-mobile-buttons {
+      justify-content: center;
+    }
+
+    /* Enhanced Discord Button */
+    .footer-discord-theme .footer-enhanced-discord-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      background: linear-gradient(to right, #FF8DCA, #FF59A2);
+      border: none;
+      border-radius: 0.5rem;
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .footer-discord-theme .footer-enhanced-discord-btn:hover {
+      box-shadow: 0 0 20px rgba(255, 141, 202, 0.3);
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    .footer-discord-theme .footer-btn-overlay-effect {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(2rem);
+      transition: transform 0.3s ease;
+    }
+
+    .footer-discord-theme .footer-enhanced-discord-btn:hover .footer-btn-overlay-effect {
+      transform: translateY(0);
+    }
+
+    .footer-discord-theme .footer-btn-content-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-discord-theme .footer-services-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.5rem;
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-discord-theme .footer-services-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    .footer-discord-theme .footer-btn-content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-discord-theme .footer-discord-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .footer-discord-theme .footer-cart-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    /* Support Links */
+    .footer-discord-theme .footer-support-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+/* Remove default link underlines */
+.footer-discord-theme .footer-support-links a,
+.footer-discord-theme .footer-contact-links a,
+.footer-discord-theme .footer-mobile-buttons a,
+.footer-discord-theme .footer-desktop-buttons a {
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.footer-discord-theme .footer-support-links a:visited,
+.footer-discord-theme .footer-contact-links a:visited,
+.footer-discord-theme .footer-mobile-buttons a:visited,
+.footer-discord-theme .footer-desktop-buttons a:visited {
+  color: inherit;
+}
+
+
+    .footer-discord-theme .footer-support-link {
+      display: flex;
+      align-items: center;
+      color: rgba(209, 213, 219, 0.75);
+      transition: all 0.2s ease;
+    }
+
+    .footer-discord-theme .footer-support-link:hover {
+      color: white;
+    }
+
+    .footer-discord-theme .footer-support-text {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+
+    .footer-discord-theme .footer-support-text:hover {
+      color: #FF8DCA;
+    }
+
+    .footer-discord-theme .footer-support-underline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(to right, #FF8DCA, #FF59A2);
+      transition: all 0.3s ease-out;
+    }
+
+    .footer-discord-theme .footer-support-link:hover .footer-support-underline {
+      width: 100%;
+    }
+
+    .footer-discord-theme .footer-support-icon {
+      width: 1rem;
+      height: 1rem;
+      color: #FF8DCA;
+    }
+
+    /* Contact Links */
+    .footer-discord-theme .footer-contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-discord-theme .footer-contact-link {
+      display: flex;
+      align-items: center;
+      color: rgba(209, 213, 219, 0.75);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .footer-discord-theme .footer-contact-link:hover {
+      color: white;
+    }
+
+    .footer-discord-theme .footer-contact-text {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+
+    .footer-discord-theme .footer-contact-text:hover {
+      color: #FF8DCA;
+    }
+
+    .footer-discord-theme .footer-contact-underline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(to right, #FF8DCA, #FF59A2);
+      transition: all 0.3s ease-out;
+    }
+
+    .footer-discord-theme .footer-contact-link:hover .footer-contact-underline {
+      width: 100%;
+    }
+
+    .footer-discord-theme .footer-contact-icon {
+      width: 1rem;
+      height: 1rem;
+      color: #FF8DCA;
+    }
+
+    /* Mobile Navigation */
+    .footer-discord-theme .footer-mobile-nav {
+      margin-top: 2rem;
+      width: 100%;
+    }
+
+    .footer-discord-theme .footer-mobile-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem 3rem;
+    }
+
+    /* Navigation Links */
+    .footer-discord-theme .footer-nav-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: rgba(209, 213, 219, 0.9);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .footer-discord-theme .footer-nav-link:hover {
+      color: white;
+    }
+
+    .footer-discord-theme .footer-nav-text {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+
+    .footer-discord-theme .footer-nav-text:hover {
+      color: #FF8DCA;
+    }
+
+    .footer-discord-theme .footer-nav-underline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(to right, #FF8DCA, #FF59A2);
+      transition: all 0.3s ease-out;
+    }
+
+    .footer-discord-theme .footer-nav-link:hover .footer-nav-underline {
+      width: 100%;
+    }
+
+    .footer-discord-theme .footer-social-icon {
+      width: 1rem;
+      height: 1rem;
+      color: #FF8DCA;
+    }
+
+    /* Mobile Copyright */
+    .footer-discord-theme .footer-mobile-copyright {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+
+    .footer-discord-theme .footer-copyright-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(156, 163, 175, 0.8);
+      margin: 0;
+    }
+
+    /* Desktop Specific Styles */
+    @media (min-width: 768px) {
+      .footer-discord-theme .footer-mobile {
+        display: none;
+      }
+
+      .footer-discord-theme .footer-desktop {
+        display: block;
+      }
+
+      .footer-discord-theme .footer-desktop-content {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+      }
+
+      .footer-discord-theme .footer-brand-section {
+        max-width: 28rem;
+      }
+
+      .footer-discord-theme .footer-description {
+        margin: 1.25rem 0 0 0;
+        max-width: none;
+      }
+
+      .footer-discord-theme .footer-links-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6rem;
+      }
+
+      .footer-discord-theme .footer-column-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: #FF8DCA;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .footer-discord-theme .footer-title-line {
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(to right, rgba(255, 141, 202, 0.5), transparent);
+        margin-left: 0.5rem;
+      }
+
+      .footer-discord-theme .footer-links-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .footer-discord-theme .footer-bottom {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-discord-theme .footer-desktop-content {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .footer-discord-theme .footer-bottom {
+        flex-direction: row;
+      }
+    }
+
+    /* Animations */
+    @keyframes footerGradientMove {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+  </style>
+</footer>
+
+{% endif %}

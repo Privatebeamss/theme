@@ -1,0 +1,287 @@
+{
+    "templates": {
+        "shop": {
+            "layout": "master",
+            "components": {
+                "hero": {
+                    "type": "hero",
+                    "properties": {
+                        "title": null,
+                        "subtitle": null,
+                        "cta": null,
+                        "cta_text": null,
+                        "show_searchbar": false,
+                        "show_feedback_rating": false,
+                        "show_products_sold": false,
+                        "show_total_customers": false,
+                        "alignment": "left",
+                        "height": "tall",
+                        "background_image": null,
+                        "side_image": 433601
+                    }
+                },
+                "features-1751499377566": {
+                    "type": "features",
+                    "properties": {
+                        "title": "Features",
+                        "subtitle": null,
+                        "items_per_row": 3,
+                        "features": [
+                            {
+                                "title": "Seamless Payment",
+                                "description": "Ordering from us is a breeze. We accept all major cryptocurrencies, Cash App, and PayPal for your convenience.",
+                                "icon": "fas fa-coins"
+                            },
+                            {
+                                "title": "Cheap Prices",
+                                "description": "Our ultimate motto is to ensure that everyone, regardless of their location, can access high-quality services at an affordable price.",
+                                "icon": "fas fa-money-bill-wave"
+                            },
+                            {
+                                "title": "Trusted & Reputable Seller",
+                                "description": "Our customers consistently provide positive feedback, praising not only our top-tier services but also our premium support.",
+                                "icon": "fas fa-user-check"
+                            },
+                            {
+                                "title": "Legal Methods",
+                                "description": "Rest assured, every service we offer is acquired through entirely legal channels, ensuring you peace of mind without concerns about reversals.",
+                                "icon": "fas fa-scale-unbalanced-flip"
+                            },
+                            {
+                                "title": "24\/7 Support",
+                                "description": "Our unmatched discord support is available 24\/7, ready to address any questions or concerns you may have, every single day.",
+                                "icon": "fab fa-rocketchat"
+                            },
+                            {
+                                "title": "Automatic Delivery",
+                                "description": "Your order will be delivered in just around a minute after placement, thanks to our automatic delivery system.",
+                                "icon": "fab fa-connectdevelop"
+                            }
+                        ]
+                    }
+                },
+                "products": {
+                    "type": "products",
+                    "properties": {
+                        "title": "Shop",
+                        "subtitle": null
+                    }
+                },
+                "cta-1753980729406": {
+                    "type": "cta",
+                    "properties": []
+                }
+            },
+            "components_order": [
+                "hero",
+                "features-1751499377566",
+                "products",
+                "cta-1753980729406"
+            ]
+        },
+        "cart": {
+            "layout": "master",
+            "components": {
+                "cart-page": {
+                    "type": "cart-page",
+                    "properties": []
+                }
+            },
+            "components_order": [
+                "cart-page"
+            ]
+        },
+        "product": {
+            "layout": "master",
+            "components": {
+                "product-page": {
+                    "type": "product-page",
+                    "properties": {
+                        "hide_add_to_cart": false,
+                        "hide_buy_now": false
+                    }
+                }
+            },
+            "components_order": [
+                "product-page"
+            ]
+        },
+        "feedback": {
+            "layout": "master",
+            "components": {
+                "feedback-page": {
+                    "type": "feedback-page",
+                    "properties": []
+                }
+            },
+            "components_order": [
+                "feedback-page"
+            ]
+        },
+        "terms": {
+            "layout": "master",
+            "components": {
+                "terms-page": {
+                    "type": "terms-page",
+                    "properties": []
+                }
+            },
+            "components_order": [
+                "terms-page"
+            ]
+        },
+        "status": {
+            "layout": "master",
+            "components": {
+                "status-page": {
+                    "type": "status-page",
+                    "properties": []
+                }
+            },
+            "components_order": [
+                "status-page"
+            ]
+        },
+        "blog": {
+            "layout": "master",
+            "components": {
+                "blog-posts": {
+                    "type": "blog-posts",
+                    "properties": {
+                        "title": "Our Blog"
+                    }
+                }
+            },
+            "components_order": [
+                "blog-posts"
+            ]
+        },
+        "blog-post": {
+            "layout": "master",
+            "components": {
+                "blog-post": {
+                    "type": "blog-post-page",
+                    "properties": []
+                }
+            },
+            "components_order": [
+                "blog-post-page"
+            ]
+        },
+        "customer-dashboard": {
+            "layout": "master",
+            "components": [],
+            "components_order": []
+        },
+        "customer-invoices": {
+            "layout": "master",
+            "components": [],
+            "components_order": []
+        },
+        "customer-tickets": {
+            "layout": "master",
+            "components": [],
+            "components_order": []
+        },
+        "customer-ticket": {
+            "layout": "master",
+            "components": [],
+            "components_order": []
+        },
+        "customer-balance": {
+            "layout": "master",
+            "components": [],
+            "components_order": []
+        },
+        "customer-affiliate": {
+            "layout": "master",
+            "components": [],
+            "components_order": []
+        }
+    },
+    "global": {
+        "properties": {
+            "theme_color": "#ff8dca",
+            "primary_background_color": "#1D1418",
+            "secondary_background_color": "#020202",
+            "primary_border_color": "#ffffff0d",
+            "font": "Poppins",
+            "snow": false,
+            "snow_color": "#ffffff"
+        },
+        "components": {
+            "announcement": {
+                "text": null,
+                "link": null,
+                "link_text": null
+            },
+            "navbar": {
+                "show_shop_name": true,
+                "show_logo": true,
+                "left_links": [
+                    {
+                        "text": "Home",
+                        "link": "\/",
+                        "shape": "regular"
+                    },
+                    {
+                        "text": "Products",
+                        "link": "\/#products",
+                        "shape": "regular"
+                    },
+                    {
+                        "text": "Reviews",
+                        "link": "\/feedback",
+                        "shape": "regular"
+                    },
+                    {
+                        "text": "Status",
+                        "link": "\/status",
+                        "shape": "regular"
+                    },
+                    {
+                        "text": "Blog",
+                        "link": "\/blog",
+                        "shape": "regular"
+                    }
+                ],
+                "right_links": [],
+                "hide_currency_selector": false,
+                "hide_customer_dashboard": false,
+                "hide_cart": false
+            },
+            "footer": {
+                "show_shop_name": true,
+                "show_logo": false,
+                "show_socials": true,
+                "links": [
+                    {
+                        "text": "Home",
+                        "link": "\/"
+                    },
+                    {
+                        "text": "Products",
+                        "link": "\/#products"
+                    },
+                    {
+                        "text": "Feedback",
+                        "link": "\/feedback"
+                    },
+                    {
+                        "text": "Status",
+                        "link": "\/status",
+                        "shape": "regular"
+                    },
+                    {
+                        "text": "Blog",
+                        "link": "\/blog"
+                    },
+                    {
+                        "text": "Terms of Service",
+                        "link": "\/terms"
+                    }
+                ]
+            }
+        }
+    }
+}

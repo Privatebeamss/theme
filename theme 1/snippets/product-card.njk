@@ -1,0 +1,364 @@
+<div class="col-12 col-md-6 col-lg-4 xl:col-4 mb-2">
+  <a
+    class="card product-card text-decoration-none bg-black"
+    href="{{ 'javascript:void(0);' if product.type == 'group' else ( ('/product/' + product.path) | shopUrl ) }}"
+    data-bs-toggle="{{ 'modal' if product.type == 'group' else '' }}"
+    data-bs-target="{{ '#group-modal-' ~ product.id if product.type == 'group' else '' }}"
+>
+
+    <div class="card-img-top">
+      {% if product.image_urls|length > 0 %}
+      <img src="{{ product.image_urls[0] }}" class="img-fluid product-img" loading="lazy" alt="{{ product.name }}" />
+      {% elif product.image_url %}
+      <img src="{{ product.image_url }}" class="img-fluid product-img" loading="lazy" alt="{{ product.name }}" />
+      {% else %}
+      <div
+        class="product-img-placeholder"
+        style="color: {{ global.properties.theme_color }};"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="64"
+          height="64"
+          viewBox="0 0 256 256"
+        >
+          <path
+            fill="currentColor"
+            d="m222.72 67.91l-88-48.18a13.9 13.9 0 0 0-13.44 0l-88 48.18A14 14 0 0 0 26 80.18v95.64a14 14 0 0 0 7.28 12.27l88 48.18a13.92 13.92 0 0 0 13.44 0l88-48.18a14 14 0 0 0 7.28-12.27V80.18a14 14 0 0 0-7.28-12.27ZM127 30.25a2 2 0 0 1 1.92 0L212.51 76l-33.94 18.57l-84.52-46.26ZM122 223l-83-45.43a2 2 0 0 1-1-1.75V86.66l84 46ZM43.49 76l38.07-20.85l84.51 46.26L128 122.24ZM218 175.82a2 2 0 0 1-1 1.75L134 223v-90.36l36-19.71V152a6 6 0 0 0 12 0v-45.63l36-19.71Z"
+          />
+        </svg>
+      </div>
+      {% endif %}
+
+      {% if product.product_badges.card|length > 0 %}
+        <div class="badges">
+          {% for productBadge in product.product_badges.card %}
+            <div class="badge" style="background-color: {{ productBadge.color }}" data-text="{{ productBadge.label }}" data-color="{{ productBadge.color }}">
+              {% if productBadge.icon %}
+                <i class="{{ productBadge.icon }}"></i>
+              {% endif %}
+              {{ productBadge.label }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    
+    <div class="card-body">
+      <h3 class="card-title">{{ product.name }}</h3>
+      
+      <div class="divider-line"></div>
+      
+      <div class="stock-price-row">
+        <div class="stock-info">
+          {% if product.type == 'group' %}
+          <p class="text-primary stock group-products">{{ product.products | length }} products</p>
+          {% else %}
+          <p class="text-primary stock">
+            {% if product.stock === 0 %}
+            <span class="out-of-stock">Out of stock</span>
+            {% elif product.hide_stock_count %}
+            <span class="in-stock">In stock</span>
+            {% elif product.stock === -1 %}
+            <span class="stock-unlimited">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M248,128a56,56,0,0,1-95.6,39.6l-.33-.35L92.12,99.55a40,40,0,1,0,0,56.9l8.52-9.62a8,8,0,1,1,12,10.61l-8.69,9.81-.33.35a56,56,0,1,1,0-79.2l.33.35,59.95,67.7a40,40,0,1,0,0-56.9l-8.52,9.62a8,8,0,1,1-12-10.61l8.69-9.81.33-.35A56,56,0,0,1,248,128Z"></path></svg>
+              Unlimited
+            </span>
+            {% else %}
+            <span class="in-stock">{{ product.stock }} in stock</span>
+            {% endif %}
+          </p>
+          {% endif %}
+          
+          <p class="instant-delivery">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M10.846 3.822c.427-1.027 1.88-1.027 2.308 0l1.743 4.19l4.524.363c1.108.089 1.558 1.472.713 2.195l-3.447 2.953l1.053 4.415c.258 1.081-.918 1.936-1.867 1.357L12 16.929l-3.873 2.366c-.95.58-2.126-.276-1.868-1.357l1.053-4.415l-3.447-2.953c-.844-.723-.395-2.106.714-2.195l4.524-.363zM12 4.953L10.429 8.73a1.25 1.25 0 0 1-1.054.765l-4.077.327l3.106 2.661c.356.305.511.784.403 1.24l-.95 3.978l3.491-2.132a1.25 1.25 0 0 1 1.303 0l3.49 2.132l-.948-3.978a1.25 1.25 0 0 1 .403-1.24l3.106-2.66l-4.077-.328a1.25 1.25 0 0 1-1.055-.765z"/>
+            </svg>
+            Instant Delivery
+          </p>
+        </div>
+        
+        <div class="price-info">
+          <p class="price">
+            {% if product.min_price != product.max_price %}
+            {{ formatPrice(product.min_price, product.currency) }} - {{ formatPrice(product.max_price, product.currency) }}
+            {% elif product.min_price %}
+            {{ formatPrice(product.min_price, product.currency) }}
+            {% else %}
+            -
+            {% endif %}
+          </p>
+
+          {% if product.min_price_slash and product.max_price_slash %}
+          {% if product.min_price_slash != product.max_price_slash %}
+          <s class="original-price"><small>{{ formatPrice(product.min_price_slash, product.currency) }} - {{ formatPrice(product.max_price_slash, product.currency) }}</small></s>
+          {% else %}
+          <s class="original-price"><small>{{ formatPrice(product.min_price_slash, product.currency) }}</small></s>
+          {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </a>
+</div>
+
+<style>
+.product-card {
+  background: linear-gradient(to right, rgba(255, 141, 202, 0.05), rgba(255, 89, 162, 0.05)) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  transition: box-shadow 0.6s ease-out !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  outline: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transform: translate3d(0, 0, 0) !important;
+  position: relative !important;
+}
+
+.product-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(to right, rgba(255, 141, 202, 0.07), rgba(255, 89, 162, 0.07)) !important;
+  opacity: 0 !important;
+  transition: opacity 0.6s ease-out !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+}
+
+.card-img-top::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+}
+
+.product-card:hover .card-img-top::after {
+  opacity: 1 !important;
+}
+
+.product-card:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+.product-card:hover::before {
+  opacity: 1 !important;
+}
+
+.card-img-top {
+  position: relative !important;
+  aspect-ratio: 16 / 9 !important;
+  background: #1a1a1a !important;
+  overflow: hidden !important;
+}
+
+.product-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.3s ease !important;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05) !important;
+}
+
+.product-img-placeholder {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  color: #ff8dca !important;
+}
+
+.badges {
+  position: absolute !important;
+  top: 12px !important;
+  left: 12px !important;
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.badge {
+  padding: 6px 12px !important;
+  border-radius: 20px !important;
+  color: white !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+}
+
+.card-body {
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-grow: 1 !important;
+}
+
+.card-title {
+  color: #FFFFFF !important;
+  font-size: 1.3rem !important;
+  margin: 0 0 16px 0 !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.divider-line {
+  width: 100% !important;
+  height: 1px !important;
+  background-color: #808080 !important;
+  margin-bottom: 16px !important;
+}
+
+.stock-price-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+}
+
+.stock-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.price-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  text-align: right !important;
+}
+
+.stock {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 1rem !important;
+  margin: 0 !important;
+  font-weight: 500 !important;
+}
+
+.text-primary {
+  color: #8B5CF6 !important;
+}
+
+.group-products {
+  color: #10B981 !important;
+}
+
+.stock-unlimited {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #10B981 !important;
+}
+
+.stock-unlimited svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: #10B981 !important;
+}
+
+.instant-delivery {
+  color: #9CA3AF !important;
+  font-size: 0.9rem !important;
+  margin: 0 !important;
+  font-weight: 400 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.instant-delivery svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: #9CA3AF !important;
+}
+
+.out-of-stock {
+  color: #EF4444 !important;
+}
+
+.in-stock {
+  color: #10B981 !important;
+}
+
+.price {
+  color: #FFFFFF !important;
+  font-size: 1.4rem !important;
+  font-weight: bold !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.original-price {
+  color: #9CA3AF !important;
+  text-decoration: line-through !important;
+  font-size: 1rem !important;
+  display: block !important;
+  margin-top: 4px !important;
+  text-align: right !important;
+}
+
+@media (max-width: 1200px) {
+  .card-body {
+    padding: 20px !important;
+  }
+
+  .price {
+    font-size: 1.2rem !important;
+  }
+
+  .card-title {
+    font-size: 1.1rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-body {
+    padding: 16px !important;
+  }
+
+  .stock-price-row {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .price-info {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .original-price {
+    text-align: left !important;
+  }
+
+  .price {
+    font-size: 1.2rem !important;
+  }
+
+  .original-price {
+    font-size: 0.9rem !important;
+  }
+
+  .stock {
+    font-size: 0.9rem !important;
+  }
+
+  .card-title {
+    font-size: 1rem !important;
+  }
+}
+</style>

@@ -1,0 +1,171 @@
+<section class="container py-20 component products-discord-theme" id="{{ componentId }}" data-component-id="{{ componentId }}">
+  
+  <div class="products-content">
+    <div class="products-premium-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" class="products-badge-icon">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 7h16v16H4V7Zm4 2V5c0-2.21 1.795-4 4-4h0c2.21 0 4 1.795 4 4v4"/>
+      </svg>
+      <span class="products-badge-text">Discover our Products!</span>
+    </div>
+
+    {% if properties.title %}
+    <div class="section-title">
+      <h2 class="products-main-title">{{ properties.title | renderString }}</h2>
+    </div>
+    {% endif %}
+
+    {% if properties.subtitle %}
+    <div class="section-subtitle">
+      <p class="products-subtitle">{{ properties.subtitle | renderString }}</p>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <div>
+    <div class="row products">
+      {% if properties.ids|length == 0 %}
+        {% for product in sortedItems %}
+          {% if product.type == 'group' or not product.group_id %}
+            {% render_snippet "product-card.njk", product=product %}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% for product in helpers.components.products.getItemsByIds(sortedItems, properties.ids) %}
+          {% render_snippet "product-card.njk", product=product %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+  </div>
+
+  <style>
+    .products-discord-theme {
+      position: relative;
+      background: transparent !important;
+      color: white;
+      overflow: visible;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: -1rem;
+      padding-top: 8rem;
+    }
+
+    .products-discord-theme .products-content {
+      position: relative;
+      z-index: 100 !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 1rem 2rem 1rem;
+      contain: layout style;
+    }
+
+    .products-discord-theme .row.products {
+      position: relative;
+      z-index: 100 !important;
+    }
+
+    .products-discord-theme::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 100%;
+      z-index: -999 !important;
+      pointer-events: none;
+      will-change: transform;
+      
+      background: 
+        radial-gradient(circle at 30% 35%, rgba(255, 89, 162, 0.1), transparent 28%),
+        radial-gradient(circle at 70% 70%, rgba(255, 89, 162, 0.15), transparent 28%);
+    }
+
+    .products-discord-theme .products-premium-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 141, 202, 0.2);
+      background: linear-gradient(90deg, rgba(255, 141, 202, 0.05), rgba(255, 89, 162, 0.05));
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+      backface-visibility: hidden;
+    }
+
+    .products-discord-theme .products-badge-icon {
+      color: #FF8DCA;
+      width: 14px;
+      height: 14px;
+    }
+
+    .products-discord-theme .products-badge-text {
+      background: linear-gradient(90deg, #FF8DCA, #FF59A2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .products-discord-theme .products-main-title {
+      font-size: 3.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: white;
+      margin: 0 0 1rem 0;
+    }
+
+    .products-discord-theme .products-subtitle {
+      color: rgba(156, 163, 175, 0.9);
+      font-size: 1.125rem;
+      line-height: 1.75;
+      max-width: 42rem;
+      margin: 0 0 1.5rem 0;
+    }
+
+    @media (max-width: 767px) {
+      .products-discord-theme .products-main-title {
+        font-size: 2.5rem;
+      }
+      
+      .products-discord-theme .products-content {
+        padding: 4rem 1rem 1.5rem 1rem;
+      }
+      
+      .products-discord-theme {
+        margin-top: -3rem;
+        padding-top: 6rem;
+      }
+    }
+  </style>
+</section>
+
+{% for product in sortedItems %}
+  {% if product.type == 'group' %}
+    <div class="modal fade" id="group-modal-{{ product.id }}" tabindex="-1" aria-labelledby="group-modal-{{ product.id }}-label" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="group-modal-{{ product.id }}-label">
+              {{ product.name }} Products
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="products row">
+              {% for product in product.products %}
+                {% render_snippet "product-card.njk", product=product %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}

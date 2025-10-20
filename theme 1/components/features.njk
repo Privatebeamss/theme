@@ -1,0 +1,297 @@
+<section class="container py-20 features component features-discord-theme" data-component-id="{{ componentId }}">
+  
+  <!-- Content -->
+  <div class="features-content">
+    <!-- Premium Badge -->
+    <div class="features-premium-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="features-badge-icon">
+        <path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4"></path>
+        <path d="M12 2v2"></path>
+        <path d="M12 20v2"></path>
+        <path d="m4.9 4.9 1.4 1.4"></path>
+        <path d="m17.7 17.7 1.4 1.4"></path>
+        <path d="M2 12h2"></path>
+        <path d="M20 12h2"></path>
+        <path d="m6.3 17.7-1.4 1.4"></path>
+        <path d="m19.1 4.9-1.4 1.4"></path>
+      </svg>
+      <span class="features-badge-text">We have exciting features!</span>
+    </div>
+
+    {% if properties.title %}
+    <div class="section-title">
+      <h2 class="features-main-title">{{ properties.title | renderString }}</h2>
+    </div>
+    {% endif %}
+
+    {% if properties.subtitle %}
+    <div class="section-subtitle">
+      <p class="features-subtitle">{{ properties.subtitle | renderString }}</p>
+    </div>
+    {% endif %}
+
+    <div class="features-grid">
+      {% if properties.items_per_row == 1 %}
+        {% set colClass = 'features-col-1' %}
+      {% elseif properties.items_per_row == 2 %}
+        {% set colClass = 'features-col-2' %}
+      {% elseif properties.items_per_row == 3 %}
+        {% set colClass = 'features-col-3' %}
+      {% elseif properties.items_per_row == 4 %}
+        {% set colClass = 'features-col-4' %}
+      {% endif %}
+
+      {% for feature in properties.features %}
+      <div class="{{ colClass }} features-card-wrapper">
+        <div class="features-card">
+          <div class="features-card-glow"></div>
+          <div class="features-icon-container">
+            <i class="{{ feature.icon }} features-icon"></i>
+          </div>
+          <h3 class="features-card-title">
+            {{ feature.title | renderString }}
+          </h3>
+          <p class="features-card-description">
+            {{ feature.description | renderString }}
+          </p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <style>
+    /* Features Discord Theme Styles */
+    .features-discord-theme {
+      position: relative;
+      background: transparent !important;
+      color: white;
+      overflow: visible;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: -1rem;
+      padding-top: 8rem;
+    }
+
+    /* Background Glow Effects (Break Out of Container) */
+    .features-discord-theme::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      
+      /* Background Glow Only - Reduced size from 50% to 35% */
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(255, 89, 162, 0.15), transparent 35%),
+        radial-gradient(circle at 70% 50%, rgba(255, 89, 162, 0.15), transparent 35%);
+    }
+
+    /* Content */
+    .features-discord-theme .features-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 1rem;
+    }
+
+    /* Premium Badge */
+    .features-discord-theme .features-premium-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 141, 202, 0.2);
+      background: linear-gradient(to right, rgba(255, 141, 202, 0.05), rgba(255, 89, 162, 0.05));
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .features-discord-theme .features-badge-icon {
+      color: #FF8DCA;
+      width: 14px;
+      height: 14px;
+    }
+
+    .features-discord-theme .features-badge-text {
+      background: linear-gradient(to right, #FF8DCA, #FF59A2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    /* Main Title */
+    .features-discord-theme .features-main-title {
+      font-size: 3.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: white;
+      margin: 0 0 1rem 0;
+    }
+
+    /* Subtitle */
+    .features-discord-theme .features-subtitle {
+      color: rgba(156, 163, 175, 0.9);
+      font-size: 1.125rem;
+      line-height: 1.75;
+      max-width: 42rem;
+      margin: 0 0 4rem 0;
+    }
+
+    /* Features Grid */
+    .features-discord-theme .features-grid {
+      display: grid;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 80rem;
+    }
+
+    .features-discord-theme .features-col-1 { grid-column: span 1; }
+    .features-discord-theme .features-col-2 { grid-column: span 1; }
+    .features-discord-theme .features-col-3 { grid-column: span 1; }
+    .features-discord-theme .features-col-4 { grid-column: span 1; }
+
+    /* Grid Layout */
+    .features-discord-theme .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .features-discord-theme .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .features-discord-theme .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Card Wrapper - Key for equal heights */
+    .features-discord-theme .features-card-wrapper {
+      display: flex;
+      height: 100%;
+    }
+
+    /* Feature Cards */
+    .features-discord-theme .features-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 2rem;
+      border-radius: 1rem;
+      background: linear-gradient(to right, rgba(255, 141, 202, 0.05), rgba(255, 89, 162, 0.05));
+      border: 1px solid rgba(255, 141, 202, 0.2);
+      transition: all 0.3s ease;
+      group: hover;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+    }
+
+    .features-discord-theme .features-card:hover {
+      border-color: rgba(255, 141, 202, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .features-discord-theme .features-card-glow {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 1rem;
+      background: linear-gradient(to right, #FF8DCA, #FF59A2);
+      z-index: -1;
+    }
+
+    .features-discord-theme .features-card:hover .features-card-glow {
+      opacity: 0.2;
+    }
+
+    /* Icon Container */
+    .features-discord-theme .features-icon-container {
+      position: relative;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(to right, rgba(255, 141, 202, 0.05), rgba(255, 89, 162, 0.05));
+      border: 1px solid rgba(255, 141, 202, 0.2);
+      margin-bottom: 1rem;
+      transition: border-color 0.3s ease;
+      align-self: flex-start;
+      flex-shrink: 0;
+    }
+
+    .features-discord-theme .features-card:hover .features-icon-container {
+      border-color: rgba(255, 141, 202, 0.3);
+    }
+
+    .features-discord-theme .features-icon {
+      font-size: 1.875rem;
+      color: #FF59A2;
+    }
+
+    /* Card Title */
+    .features-discord-theme .features-card-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: white;
+      margin: 0 0 0.5rem 0;
+      transition: all 0.3s ease;
+      text-align: left;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .features-discord-theme .features-card:hover .features-card-title {
+      background: linear-gradient(to right, #FF8DCA, #FF59A2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* Card Description */
+    .features-discord-theme .features-card-description {
+      font-size: 0.8rem;
+      color: rgba(156, 163, 175, 0.9);
+      line-height: 1.5;
+      margin: 0;
+      text-align: left;
+      width: 100%;
+      flex-grow: 1;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 767px) {
+      .features-discord-theme .features-main-title {
+        font-size: 2.5rem;
+      }
+      
+      .features-discord-theme .features-content {
+        padding: 4rem 1rem;
+      }
+      
+      .features-discord-theme {
+        margin-top: -3rem;
+        padding-top: 6rem;
+      }
+
+      .features-discord-theme .features-card {
+        min-height: 200px;
+      }
+    }
+  </style>
+</section>
